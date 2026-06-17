@@ -40,34 +40,53 @@ traffic-cnn11-dynamic/
 │   └── sample_videos/          # Local ingestion folder for independent lane footage
 ├── requirements.txt            # Explicit third-party cloud deployment dependencies
 └── README.md                   # System documentation
+
 ```
-1. Environment Setup
+
+---
+
+## 🛠️ Local Installation & Deployment
+
+### 1. Environment Setup
+
 Ensure you have Python 3.10+ installed. Clone the repository and run the setup to install all dependencies cleanly:
-   pip install -r requirements.txt
-2. Multimedia Data Ingestion
-Because large multimedia video files and heavy .pt machine learning weights are restricted by GitHub's 100MB tracking limit, they are filtered out via .gitignore. To launch the system:
 
-Create a directory named data/sample_videos/ in the root folder.
+```bash
+pip install -r requirements.txt
 
-Drop your intersection .mp4 traffic video clips directly into that folder (e.g., north.mp4, south.mp4, etc.).
-3. Launch the Terminal Console
+```
+
+### 2. Multimedia Data Ingestion
+
+Because large multimedia video files and heavy `.pt` machine learning weights are restricted by GitHub's 100MB tracking limit, they are filtered out via `.gitignore`. To launch the system:
+
+1. Create a directory named `data/sample_videos/` in the root folder.
+2. Drop your intersection `.mp4` traffic video clips directly into that folder (e.g., `north.mp4`, `south.mp4`, etc.).
+
+### 3. Launch the Terminal Console
+
 Clear out any underlying system file caching and boot up the operational hub:
-   streamlit cache clear
-   python -m streamlit run app.py
 
-The browser will automatically load the control room interface at http://localhost:8501
+```bash
+streamlit cache clear
+python -m streamlit run app.py
 
-📡 Production Requirements (requirements.txt)
-The project utilizes opencv-python-headless to guarantee seamless cloud compilation on GUI-less server instances (e.g., Linux edge clouds or Streamlit Community Cloud hosting environments) without display backend runtime crashes:
+```
 
+The browser will automatically load the control room interface at `http://localhost:8501`.
+
+---
+
+## 📡 Production Requirements (`requirements.txt`)
+
+The project utilizes `opencv-python-headless` to guarantee seamless cloud compilation on GUI-less server instances (e.g., Linux edge clouds or Streamlit Community Cloud hosting environments) without display backend runtime crashes:
+
+```text
 streamlit
-
 opencv-python-headless
-
 numpy
-
 pandas
-
 ultralytics
-
 plotly
+
+```
