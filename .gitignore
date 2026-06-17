@@ -1,0 +1,22 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.streamlit/
+
+# Large Machine Learning Weights
+*.pt
+*.onnx
+*.engine
+
+# Multimedia Data Storage
+data/sample_videos/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# OS Generated Files
+Thumbs.db
+desktop.ini
